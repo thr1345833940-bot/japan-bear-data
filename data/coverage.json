@@ -1,0 +1,75 @@
+[
+  {
+    "id": "yamanashi.fy2026.sample",
+    "layer": "recent",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2026-04-02",
+    "ends_on": "2026-10-30",
+    "status": "sample",
+    "event_types": [
+      "sighting",
+      "human_injury"
+    ],
+    "checked_on": "2026-11-30",
+    "note": "県のCSVから9件を抽出。直近1か月は配布元の対象外。"
+  },
+  {
+    "id": "yamanashi.fy2026.gap",
+    "layer": "recent",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2026-10-31",
+    "ends_on": "2026-11-30",
+    "status": "gap",
+    "event_types": [
+      "sighting",
+      "human_injury"
+    ],
+    "checked_on": "2026-11-30",
+    "note": "収録範囲の最終日以降。県の最新情報は公式ページで確認。"
+  },
+  {
+    "id": "nagaoka.fy2014.sample",
+    "layer": "history",
+    "source_id": "nagaoka.city.bear",
+    "region_code": "15202",
+    "starts_on": "2014-06-16",
+    "ends_on": "2014-07-25",
+    "status": "sample",
+    "event_types": [
+      "sighting",
+      "tracks"
+    ],
+    "checked_on": "2026-11-30",
+    "note": "長岡市の2014年度CSVから4件を抽出。"
+  },
+  {
+    "id": "nagaoka.fy2015.sample",
+    "layer": "history",
+    "source_id": "nagaoka.city.bear",
+    "region_code": "15202",
+    "starts_on": "2015-10-07",
+    "ends_on": "2016-03-30",
+    "status": "sample",
+    "event_types": [
+      "sighting",
+      "tracks",
+      "droppings"
+    ],
+    "checked_on": "2026-11-30",
+    "note": "長岡市の2015年度CSVから4件を抽出。"
+  },
+  {
+    "id": "yamanashi.habitat2019.sample",
+    "layer": "habitat",
+    "source_id": "moe.biodic.bear2019",
+    "region_code": "19",
+    "starts_on": "2015-04-01",
+    "ends_on": "2019-03-31",
+    "status": "sample",
+    "event_types": [],
+    "checked_on": "2026-11-30",
+    "note": "2015〜2018年度調査の山梨県内4メッシュ。"
+  }
+]

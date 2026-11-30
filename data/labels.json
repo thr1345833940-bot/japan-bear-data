@@ -1,0 +1,341 @@
+{
+  "region": {
+    "JP": {
+      "ja": "日本",
+      "zh-Hans": "日本",
+      "en": "Japan"
+    },
+    "11": {
+      "ja": "埼玉県",
+      "zh-Hans": "埼玉县",
+      "en": "Saitama Prefecture"
+    },
+    "13": {
+      "ja": "東京都",
+      "zh-Hans": "东京都",
+      "en": "Tokyo Metropolis"
+    },
+    "14": {
+      "ja": "神奈川県",
+      "zh-Hans": "神奈川县",
+      "en": "Kanagawa Prefecture"
+    },
+    "15": {
+      "ja": "新潟県",
+      "zh-Hans": "新潟县",
+      "en": "Niigata Prefecture"
+    },
+    "19": {
+      "ja": "山梨県",
+      "zh-Hans": "山梨县",
+      "en": "Yamanashi Prefecture"
+    },
+    "15202": {
+      "ja": "長岡市",
+      "zh-Hans": "长冈市",
+      "en": "Nagaoka City"
+    },
+    "19201": {
+      "ja": "甲府市",
+      "zh-Hans": "甲府市",
+      "en": "Kofu City"
+    },
+    "19202": {
+      "ja": "富士吉田市",
+      "zh-Hans": "富士吉田市",
+      "en": "Fujiyoshida City"
+    },
+    "19204": {
+      "ja": "都留市",
+      "zh-Hans": "都留市",
+      "en": "Tsuru City"
+    },
+    "19205": {
+      "ja": "山梨市",
+      "zh-Hans": "山梨市",
+      "en": "Yamanashi City"
+    },
+    "19206": {
+      "ja": "大月市",
+      "zh-Hans": "大月市",
+      "en": "Otsuki City"
+    },
+    "19207": {
+      "ja": "韮崎市",
+      "zh-Hans": "韭崎市",
+      "en": "Nirasaki City"
+    },
+    "19208": {
+      "ja": "南アルプス市",
+      "zh-Hans": "南阿尔卑斯市",
+      "en": "Minami-Alps City"
+    },
+    "19209": {
+      "ja": "北杜市",
+      "zh-Hans": "北杜市",
+      "en": "Hokuto City"
+    },
+    "19210": {
+      "ja": "甲斐市",
+      "zh-Hans": "甲斐市",
+      "en": "Kai City"
+    },
+    "19211": {
+      "ja": "笛吹市",
+      "zh-Hans": "笛吹市",
+      "en": "Fuefuki City"
+    },
+    "19212": {
+      "ja": "上野原市",
+      "zh-Hans": "上野原市",
+      "en": "Uenohara City"
+    },
+    "19213": {
+      "ja": "甲州市",
+      "zh-Hans": "甲州市",
+      "en": "Koshu City"
+    },
+    "19214": {
+      "ja": "中央市",
+      "zh-Hans": "中央市",
+      "en": "Chuo City"
+    },
+    "19346": {
+      "ja": "市川三郷町",
+      "zh-Hans": "市川三乡町",
+      "en": "Ichikawamisato Town"
+    },
+    "19364": {
+      "ja": "早川町",
+      "zh-Hans": "早川町",
+      "en": "Hayakawa Town"
+    },
+    "19365": {
+      "ja": "身延町",
+      "zh-Hans": "身延町",
+      "en": "Minobu Town"
+    },
+    "19366": {
+      "ja": "南部町",
+      "zh-Hans": "南部町",
+      "en": "Nanbu Town"
+    },
+    "19368": {
+      "ja": "富士川町",
+      "zh-Hans": "富士川町",
+      "en": "Fujikawa Town"
+    },
+    "19384": {
+      "ja": "昭和町",
+      "zh-Hans": "昭和町",
+      "en": "Showa Town"
+    },
+    "19422": {
+      "ja": "道志村",
+      "zh-Hans": "道志村",
+      "en": "Doshi Village"
+    },
+    "19423": {
+      "ja": "西桂町",
+      "zh-Hans": "西桂町",
+      "en": "Nishikatsura Town"
+    },
+    "19424": {
+      "ja": "忍野村",
+      "zh-Hans": "忍野村",
+      "en": "Oshino Village"
+    },
+    "19425": {
+      "ja": "山中湖村",
+      "zh-Hans": "山中湖村",
+      "en": "Yamanakako Village"
+    },
+    "19429": {
+      "ja": "鳴沢村",
+      "zh-Hans": "鸣泽村",
+      "en": "Narusawa Village"
+    },
+    "19430": {
+      "ja": "富士河口湖町",
+      "zh-Hans": "富士河口湖町",
+      "en": "Fujikawaguchiko Town"
+    },
+    "19442": {
+      "ja": "小菅村",
+      "zh-Hans": "小菅村",
+      "en": "Kosuge Village"
+    },
+    "19443": {
+      "ja": "丹波山村",
+      "zh-Hans": "丹波山村",
+      "en": "Tabayama Village"
+    }
+  },
+  "event_type": {
+    "sighting": {
+      "ja": "目撃",
+      "zh-Hans": "目击",
+      "en": "Sighting"
+    },
+    "tracks": {
+      "ja": "足跡",
+      "zh-Hans": "足迹",
+      "en": "Tracks"
+    },
+    "droppings": {
+      "ja": "ふん",
+      "zh-Hans": "粪便",
+      "en": "Droppings"
+    },
+    "other_sign": {
+      "ja": "その他の痕跡",
+      "zh-Hans": "其他活动痕迹",
+      "en": "Other sign"
+    },
+    "camera": {
+      "ja": "カメラ撮影",
+      "zh-Hans": "相机拍摄",
+      "en": "Camera record"
+    },
+    "capture": {
+      "ja": "捕獲",
+      "zh-Hans": "捕获",
+      "en": "Capture"
+    },
+    "human_injury": {
+      "ja": "人身被害",
+      "zh-Hans": "人员受伤",
+      "en": "Human injury"
+    },
+    "crop_damage": {
+      "ja": "農作物被害",
+      "zh-Hans": "农作物受损",
+      "en": "Crop damage"
+    },
+    "other": {
+      "ja": "その他",
+      "zh-Hans": "其他",
+      "en": "Other"
+    }
+  },
+  "species": {
+    "asian_black_bear": {
+      "ja": "ツキノワグマ",
+      "zh-Hans": "亚洲黑熊",
+      "en": "Asian black bear"
+    },
+    "brown_bear": {
+      "ja": "ヒグマ",
+      "zh-Hans": "棕熊",
+      "en": "Brown bear"
+    },
+    "bear_unspecified": {
+      "ja": "クマ類（種不明・区別なし）",
+      "zh-Hans": "熊类（未区分物种）",
+      "en": "Bear (species unspecified)"
+    }
+  },
+  "review_status": {
+    "collected": {
+      "ja": "収集済み",
+      "zh-Hans": "已采集",
+      "en": "Collected"
+    },
+    "normalized": {
+      "ja": "標準化済み",
+      "zh-Hans": "已标准化",
+      "en": "Normalized"
+    },
+    "rules_checked": {
+      "ja": "自動検査済み",
+      "zh-Hans": "已通过自动检查",
+      "en": "Rule checks passed"
+    },
+    "source_verified": {
+      "ja": "原典照合済み",
+      "zh-Hans": "已复核原始出处",
+      "en": "Checked against source"
+    },
+    "cross_checked": {
+      "ja": "別資料と照合済み",
+      "zh-Hans": "已与其他资料核对",
+      "en": "Cross-checked"
+    },
+    "needs_review": {
+      "ja": "要確認",
+      "zh-Hans": "待复核",
+      "en": "Needs review"
+    }
+  },
+  "source": {
+    "yamanashi.pref.sightings": {
+      "ja": "ツキノワグマ出没・目撃情報（令和８年度）",
+      "zh-Hans": "山梨县亚洲黑熊出没与目击 CSV（2026 财年）",
+      "en": "Yamanashi Asian black bear report CSV (FY2026)"
+    },
+    "nagaoka.city.bear": {
+      "ja": "クマ出没情報",
+      "zh-Hans": "长冈市熊出没历史 CSV",
+      "en": "Nagaoka historical bear report CSVs"
+    },
+    "moe.biodic.bear2019": {
+      "ja": "2019 クマ類全国分布メッシュ",
+      "zh-Hans": "2019 年日本熊类分布网格",
+      "en": "2019 nationwide bear distribution meshes"
+    },
+    "yamanashi.pref.information": {
+      "ja": "ツキノワグマ出没に対する注意について",
+      "zh-Hans": "山梨县亚洲黑熊出没注意信息",
+      "en": "Yamanashi Asian black bear notices"
+    }
+  },
+  "source_organization": {
+    "yamanashi.pref.sightings": {
+      "ja": "山梨県 森林環境部 自然共生推進課",
+      "zh-Hans": "山梨县森林环境部自然共生推进课",
+      "en": "Yamanashi Prefecture, Nature Conservation Division"
+    },
+    "nagaoka.city.bear": {
+      "ja": "長岡市",
+      "zh-Hans": "长冈市",
+      "en": "Nagaoka City"
+    },
+    "moe.biodic.bear2019": {
+      "ja": "環境省 生物多様性センター",
+      "zh-Hans": "日本环境省生物多样性中心",
+      "en": "Biodiversity Center of Japan, Ministry of the Environment"
+    },
+    "yamanashi.pref.information": {
+      "ja": "山梨県 森林環境部 自然共生推進課",
+      "zh-Hans": "山梨县森林环境部自然共生推进课",
+      "en": "Yamanashi Prefecture, Nature Conservation Division"
+    }
+  },
+  "coverage": {
+    "yamanashi.fy2026.sample": {
+      "ja": "県のCSVから9件を抽出。直近1か月は配布元の対象外。",
+      "zh-Hans": "从县级 CSV 选录 9 条。发布方的 CSV 不含最近一个月。",
+      "en": "Nine records selected from the prefectural CSV. The publisher excludes the latest month."
+    },
+    "yamanashi.fy2026.gap": {
+      "ja": "収録範囲の最終日以降。県の最新情報は公式ページで確認。",
+      "zh-Hans": "本包最近一条记录之后的数据缺失。最新信息见县官方页面。",
+      "en": "After the last included event date. See the prefecture's official page for newer reports."
+    },
+    "nagaoka.fy2014.sample": {
+      "ja": "長岡市の2014年度CSVから4件を抽出。",
+      "zh-Hans": "从长冈市 2014 财年 CSV 选录 4 条。",
+      "en": "Four records selected from Nagaoka's FY2014 CSV."
+    },
+    "nagaoka.fy2015.sample": {
+      "ja": "長岡市の2015年度CSVから4件を抽出。",
+      "zh-Hans": "从长冈市 2015 财年 CSV 选录 4 条。",
+      "en": "Four records selected from Nagaoka's FY2015 CSV."
+    },
+    "yamanashi.habitat2019.sample": {
+      "ja": "2015〜2018年度調査の山梨県内4メッシュ。",
+      "zh-Hans": "2015–2018 财年调查在山梨县内的 4 个网格。",
+      "en": "Four Yamanashi cells from the FY2015–2018 survey."
+    }
+  }
+}

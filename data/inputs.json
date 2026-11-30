@@ -1,0 +1,75 @@
+[
+  {
+    "source_id": "yamanashi.pref.sightings",
+    "resource_id": "fy2026",
+    "adapter": "yamanashi",
+    "file": "data/raw/yamanashi-2026.csv",
+    "excerpt_sha256": "c8dd0b021dc01f3cc256022d4a7f845ed1bbd8f5363348fe307772a758926c58",
+    "collected_at": "2026-11-30T08:33:42Z",
+    "upstream_sha256": "59bbe1554ea342d69206c21d94061827e628c3886286269b3c3f90001ca1b592",
+    "reviewed_locators": [
+      "No.=1",
+      "No.=2",
+      "No.=3",
+      "No.=4",
+      "No.=5",
+      "No.=290",
+      "No.=299",
+      "No.=304",
+      "No.=306"
+    ],
+    "fiscal_year": 2026,
+    "sync": true
+  },
+  {
+    "source_id": "nagaoka.city.bear",
+    "resource_id": "fy2014",
+    "adapter": "nagaoka",
+    "file": "data/raw/nagaoka-2014.csv",
+    "excerpt_sha256": "0054e7d69e727488b24d2d3f46c4e5baa3c67ec998a00735c1a8ff474faad8bf",
+    "collected_at": "2026-11-30T08:33:15Z",
+    "upstream_sha256": "accc05d11312089f1d592ae83435f7f05c086245c1265a7449bd33a886d491a1",
+    "reviewed_locators": [
+      "No=22",
+      "No=21",
+      "No=25",
+      "No=28"
+    ],
+    "fiscal_year": 2014,
+    "sync": false
+  },
+  {
+    "source_id": "nagaoka.city.bear",
+    "resource_id": "fy2015",
+    "adapter": "nagaoka",
+    "file": "data/raw/nagaoka-2015.csv",
+    "excerpt_sha256": "f15e833ecc8b854c8d1776b6a61879a030033b7a87b0f6abfb26010222633d2c",
+    "collected_at": "2026-11-30T08:33:42Z",
+    "upstream_sha256": "a1de5e950b7ee02de3e03fa8d80842c461b9450f643696bf2f4a130633f7fd1a",
+    "reviewed_locators": [
+      "No=70",
+      "No=71",
+      "No=63",
+      "No=68"
+    ],
+    "fiscal_year": 2015,
+    "sync": false
+  },
+  {
+    "source_id": "moe.biodic.bear2019",
+    "resource_id": "feature-layer-0",
+    "adapter": "moe_mesh",
+    "file": "data/raw/moe-2019-yamanashi.geojson",
+    "excerpt_sha256": "df1b1710df5fdbcb906e004fc4cfa40b80ef5bc170baf705cb66787bd48b98e5",
+    "collected_at": "2026-11-30T08:36:33Z",
+    "upstream_sha256": "03408da826471d0523309983424624168769c5ebb4b343a4b50bf97e006dffd7",
+    "reviewed_locators": [
+      "F5kmMesh=5338431",
+      "F5kmMesh=5338432",
+      "F5kmMesh=5338433",
+      "F5kmMesh=5338434"
+    ],
+    "region_code": "19",
+    "sync": false
+  }
+]

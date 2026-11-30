@@ -1,0 +1,159 @@
+[
+  {
+    "id": "yamanashi.pref.sightings",
+    "organization_raw": "山梨県 森林環境部 自然共生推進課",
+    "title_raw": "ツキノワグマ出没・目撃情報（令和８年度）",
+    "language": "ja",
+    "url": "https://catalog.dataplatform-yamanashi.jp/dataset/kuma1",
+    "region_code": "19",
+    "access": "Official data catalogue CSV, UTF-8 with BOM.",
+    "update_frequency": "Publisher updates the resource during the fiscal year.",
+    "reuse": "allowed",
+    "license_id": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.pref.yamanashi.jp/opendata/kiyaku.html",
+    "attribution": "出典：「ツキノワグマ出没・目撃情報（令和８年度）」（山梨県 森林環境部 自然共生推進課）を japan-bear-data が抽出・加工。",
+    "reviewed_on": "2026-11-30",
+    "scope_note": "The catalogue excludes the latest month. The published coordinates are approximate guide points without a stated error bound. No. is a processing number.",
+    "resources": [
+      {
+        "id": "fy2026",
+        "url": "https://catalog.dataplatform-yamanashi.jp/dataset/bed5301d-75b2-4976-8687-2b2721ae143a/resource/89d2478e-e29e-46e3-9ad3-19bf44822d4d/download/2026kumadata.csv",
+        "collected_at": null,
+        "snapshot_sha256": null,
+        "note": "FY2026 CSV. Check resource URL and licence at fiscal-year rollover."
+      }
+    ]
+  },
+  {
+    "id": "nagaoka.city.bear",
+    "organization_raw": "長岡市",
+    "title_raw": "クマ出没情報",
+    "language": "ja",
+    "url": "https://www.city.nagaoka.niigata.jp/shisei/cate10/bousai/03.html",
+    "region_code": "15202",
+    "access": "Official city open data, UTF-8 CSV.",
+    "update_frequency": "Historical FY2014 and FY2015 files.",
+    "reuse": "allowed",
+    "license_id": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.city.nagaoka.niigata.jp/shisei/cate10/riyou_kiyaku.html",
+    "attribution": "出典：「クマ出没情報」（長岡市）を japan-bear-data が抽出・加工。",
+    "reviewed_on": "2026-11-30",
+    "scope_note": "City area only. Published point precision and species were not specified. Some upstream category columns disagree.",
+    "resources": [
+      {
+        "id": "fy2014",
+        "url": "https://www.city.nagaoka.niigata.jp/shisei/cate10/bousai/file/03-01u.csv",
+        "collected_at": null,
+        "snapshot_sha256": null,
+        "note": "FY2014 CSV, April to the following March."
+      },
+      {
+        "id": "fy2015",
+        "url": "https://www.city.nagaoka.niigata.jp/shisei/cate10/bousai/file/03-02u.csv",
+        "collected_at": null,
+        "snapshot_sha256": null,
+        "note": "FY2015 CSV, April to the following March."
+      }
+    ]
+  },
+  {
+    "id": "moe.biodic.bear2019",
+    "organization_raw": "環境省 生物多様性センター",
+    "title_raw": "2019 クマ類全国分布メッシュ",
+    "language": "ja",
+    "url": "https://geoportal.env.go.jp/datasets/c9496d832e564920a49a4127d903977c_0/about",
+    "region_code": "JP",
+    "access": "Official feature layer GeoJSON query with outSR=4326.",
+    "update_frequency": "Survey publication.",
+    "reuse": "allowed",
+    "license_id": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.biodic.go.jp/copyright/terms_of_service.html",
+    "attribution": "出典：「2019 クマ類全国分布メッシュ」（環境省 生物多様性センター）を japan-bear-data が抽出・加工。",
+    "reviewed_on": "2026-11-30",
+    "scope_note": "National survey, FY2015–2018. Combined bear taxa. Four observed cells from Yamanashi in this snapshot.",
+    "resources": [
+      {
+        "id": "feature-layer-0",
+        "url": "https://svr-moej.gisservice.jp/arcgis/rest/services/Hosted/bear2019_5k/FeatureServer/0/query?where=f2015_2018%3D1&geometry=138.36%2C35.64%2C138.50%2C35.73&geometryType=esriGeometryEnvelope&inSR=4326&outFields=objectid%2Cf5kmmesh%2Cf2015_2018&outSR=4326&orderByFields=f5kmmesh+ASC&f=geojson",
+        "collected_at": null,
+        "snapshot_sha256": null,
+        "note": "Positive cells in a small envelope. 5 km mesh code is used as the locator."
+      }
+    ]
+  },
+  {
+    "id": "tokyo.metro.index",
+    "organization_raw": "東京都環境局",
+    "title_raw": "東京都ツキノワグマ目撃等情報マップ",
+    "language": "ja",
+    "url": "https://www.kankyo.metro.tokyo.lg.jp/nature/animals_plants/bear/data",
+    "region_code": "13",
+    "access": "Official download page and open-data catalogue.",
+    "update_frequency": "Check the publisher.",
+    "reuse": "index_only",
+    "license_id": null,
+    "license_url": null,
+    "terms_url": null,
+    "attribution": null,
+    "reviewed_on": "2026-11-30",
+    "scope_note": "Catalogue entry t000009d2000000060 was inaccessible during this review.",
+    "resources": []
+  },
+  {
+    "id": "saitama.pref.index",
+    "organization_raw": "埼玉県",
+    "title_raw": "ツキノワグマ出没マップデータ",
+    "language": "ja",
+    "url": "https://www.pref.saitama.lg.jp/a0508/tyouzyu/kumatyui.html",
+    "region_code": "11",
+    "access": "Official information and map. Open-data portal dataset 2290.",
+    "update_frequency": "Check the publisher.",
+    "reuse": "index_only",
+    "license_id": null,
+    "license_url": null,
+    "terms_url": null,
+    "attribution": null,
+    "reviewed_on": "2026-11-30",
+    "scope_note": "Open-data portal returned 403 during this review.",
+    "resources": []
+  },
+  {
+    "id": "kanagawa.pref.index",
+    "organization_raw": "神奈川県",
+    "title_raw": "ツキノワグマ情報について",
+    "language": "ja",
+    "url": "https://www.pref.kanagawa.jp/docs/t4i/cnt/f3813/",
+    "region_code": "14",
+    "access": "Official information page.",
+    "update_frequency": "Check the publisher.",
+    "reuse": "index_only",
+    "license_id": null,
+    "license_url": null,
+    "terms_url": null,
+    "attribution": null,
+    "reviewed_on": "2026-11-30",
+    "scope_note": "Catalogued for follow-up review.",
+    "resources": []
+  },
+  {
+    "id": "yamanashi.pref.information",
+    "organization_raw": "山梨県 森林環境部 自然共生推進課",
+    "title_raw": "ツキノワグマ出没に対する注意について",
+    "language": "ja",
+    "url": "https://www.pref.yamanashi.jp/shizen/kuma2.html",
+    "region_code": "19",
+    "access": "Official information page with recent reports and current notices.",
+    "update_frequency": "Check the publisher.",
+    "reuse": "index_only",
+    "license_id": null,
+    "license_url": null,
+    "terms_url": null,
+    "attribution": null,
+    "reviewed_on": "2026-11-30",
+    "scope_note": "External reference for recent notices. No alert feed has been assessed.",
+    "resources": []
+  }
+]

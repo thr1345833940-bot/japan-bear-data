@@ -1,0 +1,206 @@
+[
+  {
+    "code": "JP",
+    "parent_code": null,
+    "name_raw": "日本",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "11",
+    "parent_code": "JP",
+    "name_raw": "埼玉県",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "13",
+    "parent_code": "JP",
+    "name_raw": "東京都",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "14",
+    "parent_code": "JP",
+    "name_raw": "神奈川県",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "15",
+    "parent_code": "JP",
+    "name_raw": "新潟県",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "19",
+    "parent_code": "JP",
+    "name_raw": "山梨県",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "15202",
+    "parent_code": "15",
+    "name_raw": "長岡市",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "19201",
+    "parent_code": "19",
+    "name_raw": "甲府市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19202",
+    "parent_code": "19",
+    "name_raw": "富士吉田市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19204",
+    "parent_code": "19",
+    "name_raw": "都留市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19205",
+    "parent_code": "19",
+    "name_raw": "山梨市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19206",
+    "parent_code": "19",
+    "name_raw": "大月市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19207",
+    "parent_code": "19",
+    "name_raw": "韮崎市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19208",
+    "parent_code": "19",
+    "name_raw": "南アルプス市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19209",
+    "parent_code": "19",
+    "name_raw": "北杜市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19210",
+    "parent_code": "19",
+    "name_raw": "甲斐市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19211",
+    "parent_code": "19",
+    "name_raw": "笛吹市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19212",
+    "parent_code": "19",
+    "name_raw": "上野原市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19213",
+    "parent_code": "19",
+    "name_raw": "甲州市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19214",
+    "parent_code": "19",
+    "name_raw": "中央市",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19346",
+    "parent_code": "19",
+    "name_raw": "市川三郷町",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19364",
+    "parent_code": "19",
+    "name_raw": "早川町",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19365",
+    "parent_code": "19",
+    "name_raw": "身延町",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19366",
+    "parent_code": "19",
+    "name_raw": "南部町",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19368",
+    "parent_code": "19",
+    "name_raw": "富士川町",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19384",
+    "parent_code": "19",
+    "name_raw": "昭和町",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19422",
+    "parent_code": "19",
+    "name_raw": "道志村",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19423",
+    "parent_code": "19",
+    "name_raw": "西桂町",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19424",
+    "parent_code": "19",
+    "name_raw": "忍野村",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19425",
+    "parent_code": "19",
+    "name_raw": "山中湖村",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19429",
+    "parent_code": "19",
+    "name_raw": "鳴沢村",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19430",
+    "parent_code": "19",
+    "name_raw": "富士河口湖町",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19442",
+    "parent_code": "19",
+    "name_raw": "小菅村",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "19443",
+    "parent_code": "19",
+    "name_raw": "丹波山村",
+    "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  }
+]

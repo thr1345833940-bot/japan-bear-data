@@ -1,0 +1,25 @@
+name: Validate and test data
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m bear_data build-release
+      - run: |
+          for manifest in dist/manifest*.json; do
+            python -m bear_data verify-pack "$manifest" || exit 1
+          done
