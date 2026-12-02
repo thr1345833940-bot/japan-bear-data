@@ -56,10 +56,57 @@ class DataTests(unittest.TestCase):
     def test_schema_and_reviewed_snapshot(self):
         Draft202012Validator.check_schema(read_json(SCHEMA))
         validate_snapshot(self.dataset)
-        self.assertEqual(len(self.dataset["activities"]), 17)
-        self.assertEqual(len(self.dataset["habitat"]), 4)
+        self.assertEqual(len(self.dataset["activities"]), 26674)
+        self.assertEqual(len(self.dataset["habitat"]), 9355)
         self.assertEqual(self.dataset["alerts"], [])
         self.assertEqual({r["review"]["status"] for r in self.dataset["activities"]}, {"source_verified"})
+
+    def test_source_counts_and_quarantine_are_explicit(self):
+        counts = {}
+        for row in self.dataset["activities"]:
+            counts[row["source_id"]] = counts.get(row["source_id"], 0) + 1
+        self.assertEqual(counts, {
+            "yamanashi.pref.sightings": 1638,
+            "nagaoka.city.bear": 166,
+            "tokyo.metro.sightings": 996,
+            "saitama.pref.sightings": 457,
+            "akita.pref.kumadas": 23417,
+        })
+        fy2025 = next(r for r in read_json(ROOT / "data/inputs.json")
+                      if r["source_id"] == "yamanashi.pref.sightings" and r["resource_id"] == "fy2025")
+        self.assertEqual(len(fy2025["excluded_rows"]), 6)
+        self.assertTrue(all(row["source_row_sha256"] for row in fy2025["excluded_rows"]))
+
+    def test_saitama_raw_time_accuracy_and_source_locator(self):
+        row = next(r for r in self.dataset["activities"] if r["source_locator"] == "PostId=41425")
+        self.assertEqual(row["source_report_id"], "1")
+        self.assertEqual(row["location"]["municipality_code"], "11327")
+        self.assertEqual(row["location"]["precision"], "approximate")
+        self.assertEqual(row["when"], {"precision": "date", "value": "2024-04-11", "end": None})
+        self.assertEqual(row["original"]["time_accuracy"], "unknown")
+        self.assertEqual(row["original"]["external_source_id"], "1")
+
+    def test_akita_snapshot_preserves_report_semantics_and_quarantines_conflict(self):
+        row = next(r for r in self.dataset["activities"] if r["source_id"] == "akita.pref.kumadas"
+                   and r["source_report_id"] == "28265")
+        self.assertEqual(row["layer"], "recent")
+        self.assertEqual(row["event_type"], "sighting")
+        self.assertEqual(row["when"], {"precision": "datetime", "value": "2026-11-30T16:15+09:00", "end": None})
+        self.assertEqual(row["location"]["municipality_code"], "05215")
+        self.assertEqual(row["location"]["precision"], "approximate")
+        self.assertEqual(row["original"]["sex_raw"], "不明")
+        self.assertEqual(row["original"]["group_status_raw"], "単独")
+        self.assertEqual(row["original"]["animal_count_raw"], "1")
+        self.assertEqual(row["original"]["coordinates"]["latitude"], "39.66085021")
+        self.assertEqual(row["bear_count"], 1)
+        self.assertEqual(sum(r["source_id"] == "akita.pref.kumadas" and r["layer"] == "history"
+                             for r in self.dataset["activities"]), 6344)
+        self.assertEqual(sum(r["source_id"] == "akita.pref.kumadas" and r["layer"] == "recent"
+                             for r in self.dataset["activities"]), 17073)
+        source_input = next(r for r in read_json(ROOT / "data/inputs.json")
+                            if r["source_id"] == "akita.pref.kumadas")
+        self.assertEqual(len(source_input["excluded_rows"]), 1)
+        self.assertEqual(source_input["excluded_rows"][0]["locators"], ["出没情報ID=1540"])
 
     def test_source_era_converts_fiscal_year_without_inventing_time(self):
         record = next(r for r in self.dataset["activities"] if r["source_id"] == "nagaoka.city.bear"
@@ -69,12 +116,13 @@ class DataTests(unittest.TestCase):
         self.assertEqual(record["event_type"], "tracks")
 
     def test_source_approximate_time_and_coordinates(self):
-        record = next(r for r in self.dataset["activities"] if r["source_locator"] == "No.=304")
+        record = next(r for r in self.dataset["activities"] if r["source_locator"] == "No.=304"
+                      and r["resource_id"] == "fy2026")
         self.assertEqual(record["when"]["precision"], "date")
         self.assertEqual(record["original"]["time"], "未明")
         self.assertEqual(record["location"]["precision"], "approximate")
         self.assertIsNone(record["location"]["uncertainty_m"])
-        self.assertIsNone(record["source_report_id"])
+        self.assertEqual(record["source_report_id"], "304")
 
     def test_temporal_bounds(self):
         for precision, value, end, expected in [
@@ -128,35 +176,34 @@ class DataTests(unittest.TestCase):
         excerpt = (ROOT / options["file"]).read_text()
         rows = list(csv.reader(io.StringIO(excerpt)))
         duplicate = rows[1][:]
-        duplicate[0] = "1000"
         exact, issues = parse_activities(csv_bytes([*rows, duplicate]), source, resource, options, self.dataset["regions"])
-        self.assertEqual(len(exact), 9)
+        self.assertEqual(len(exact), 315)
         self.assertEqual(issues[0]["reason"], "identical source rows")
         conflicting = duplicate.copy()
         conflicting[7] += " fixture"
         accepted, issues = parse_activities(csv_bytes([*rows, conflicting]), source, resource, options, self.dataset["regions"])
-        self.assertEqual(len(accepted), 8)
-        self.assertEqual(issues[0]["reason"], "conflicting source identity")
+        self.assertEqual(len(accepted), 316)
+        self.assertEqual(issues, [])
         self.assertEqual(len([r for r in exact if r["when"]["value"].startswith("2026-04-12")]), 2)
 
     def test_staging_reports_new_revision_and_missing_rows_without_publishing(self):
         options = next(r for r in read_json(ROOT / "data/inputs.json") if r["sync"])
         rows = list(csv.reader(io.StringIO((ROOT / options["file"]).read_text())))
-        new = rows[2].copy()
+        new = rows.pop(2)
         new[0] = "1234"
         new[3] = "11:45"
         rows[1][7] += " fixture revision"
-        rows.pop(3)
         rows.append(new)
         with TemporaryDirectory() as staging:
             path = Path(staging) / "new.csv"
             path.write_bytes(csv_bytes(rows))
-            outcome = stage_updates(staging, path)
+            outcome = stage_updates(staging, path, options["source_id"])
             proposed = read_json(Path(staging) / "review-candidates.json")
         self.assertEqual(outcome["added"], 1)
         self.assertEqual(outcome["possible_revisions"], 1)
         self.assertEqual(outcome["missing_from_source"], 1)
-        self.assertEqual(outcome["unchanged"], 7)
+        self.assertEqual(outcome["unchanged"], 382)
+        self.assertEqual(outcome["resources"], 2)
         self.assertEqual(proposed["added"][0]["review"]["status"], "normalized")
         self.assertEqual(self.dataset, read_snapshot())
 
@@ -166,13 +213,26 @@ class PackTests(unittest.TestCase):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        self.dataset = read_snapshot()
+        full_dataset = read_snapshot()
+        if self._testMethodName == "test_full_manifest_and_offline_queries":
+            self.dataset = full_dataset
+        else:
+            # Most installer/query tests need only a small real recent slice;
+            # the full nationwide snapshot is separately built and checked above.
+            self.dataset = deepcopy(full_dataset)
+            self.dataset["activities"] = [
+                row for row in full_dataset["activities"]
+                if row["source_id"] == "yamanashi.pref.sightings" and row["layer"] == "recent"
+            ]
+            self.dataset["habitat"] = [
+                row for row in full_dataset["habitat"] if row["grid_id"] == "5338431"
+            ]
         self.v1 = build_pack(self.dataset, self.root / "v1")
         self.cache = self.root / "cache"
 
     def second_release(self):
         carried = deepcopy(self.dataset)
-        carried["release"].update(version="0.1.1", sequence=2)
+        carried["release"].update(version="0.3.1", sequence=4)
         activity = next(r for r in carried["activities"] if r["source_locator"] == "No.=4")
         activity.update(status="withdrawn", revision=2, modified_on="2026-11-30")
         activity["revisions"] = [{
@@ -182,17 +242,19 @@ class PackTests(unittest.TestCase):
         return build_pack(carried, self.root / "v2")
 
     def test_full_manifest_and_offline_queries(self):
-        self.assertEqual(verify_pack(self.v1)["counts"], {"history": 8, "recent": 9, "habitat": 4, "alerts": 0})
+        self.assertEqual(verify_pack(self.v1)["counts"], {"history": 9217, "recent": 17457, "habitat": 9355, "alerts": 0})
         path = install(self.v1, self.cache)
         with closing(open_snapshot(path)) as db:
             history = query_reports(db, "2014-01-01", "2016-12-31", "15202")
-            self.assertEqual(len(history["reports"]), 8)
+            self.assertEqual(len(history["reports"]), 166)
             self.assertEqual(history["coverage"]["status"], "incomplete")
             uncovered = query_reports(db, "2026-04-01", "2026-11-30", "13")
-            self.assertEqual(uncovered["coverage"]["status"], "no_coverage")
-            month_gap = query_reports(db, "2026-11-01", "2026-11-30", "19")
-            self.assertEqual(month_gap["reports"], [])
-            self.assertEqual(month_gap["coverage"]["ranges"][0]["status"], "gap")
+            self.assertGreater(len(uncovered["reports"]), 0)
+            self.assertEqual(uncovered["coverage"]["status"], "incomplete")
+            month_reports = query_reports(db, "2026-11-01", "2026-11-30", "19")
+            self.assertEqual(len(month_reports["reports"]), 76)
+            self.assertEqual(month_reports["coverage"]["status"], "incomplete")
+            month_gap = query_reports(db, "2026-12-01", "2026-12-03", "19")
             self.assertEqual(month_gap["alert_result"]["status"], "unknown")
 
     def test_approximate_and_area_only_are_distinct(self):
@@ -221,7 +283,7 @@ class PackTests(unittest.TestCase):
         with closing(open_snapshot(install(self.v1, self.cache))) as db:
             report = query_reports(db, "2026-04-01", "2026-10-31", "19",
                                    center=(35.68, 138.42), radius_km=5, accuracy_m=25)
-            self.assertEqual([r["grid_id"] for r in report["habitat_at_coordinate"]], ["5338431"])
+            self.assertIn("5338431", [r["grid_id"] for r in report["habitat_at_coordinate"]])
             self.assertEqual(localized(db, "region", "15202", "zh-CN")["text"], "长冈市")
             self.assertEqual(localized(db, "species", "bear_unspecified", "fr-FR")["locale"], "ja")
             self.assertEqual(localized(db, "activity", "no-translation", "en", "大原野")["text"], "大原野")

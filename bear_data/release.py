@@ -72,7 +72,7 @@ def layer_metadata(dataset):
 
 def write_sqlite(path, dataset, layers):
     release = dataset["release"]
-    schema = (ROOT / "schemas/sqlite-v1.sql").read_text(encoding="utf-8")
+    schema = (ROOT / "schemas/sqlite-v2.sql").read_text(encoding="utf-8")
     with closing(sqlite3.connect(path)) as conn:
         conn.execute("PRAGMA page_size = 4096")
         conn.execute(f"PRAGMA application_id = {APPLICATION_ID}")
@@ -153,8 +153,9 @@ def build_pack(dataset, directory):
             "layers": layers,
             "coverage": dataset["coverage"],
             "quality_note": (
-                "Verified source excerpts with sample coverage and reporting gaps."
-                if release["profile"] == "pilot" else "See the coverage intervals and source notes."
+                "Verified official or licensed source snapshots with explicit coverage gaps, "
+                "row exclusions, and location precision. Coverage describes published files, "
+                "not complete wildlife detection."
             ),
             "sources": [
                 pick(s, "id organization_raw title_raw url license_id license_url terms_url attribution")

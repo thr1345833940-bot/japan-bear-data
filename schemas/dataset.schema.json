@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Japan Bear Data exchange snapshot, schema 1",
+  "title": "Japan Bear Data exchange snapshot, schema 2",
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "release": {
       "$ref": "#/$defs/release"
@@ -718,6 +718,88 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "coordinates": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "anyOf": [
+                {"type": "string", "minLength": 1, "maxLength": 100},
+                {"type": "null"}
+              ]
+            },
+            "longitude": {
+              "anyOf": [
+                {"type": "string", "minLength": 1, "maxLength": 100},
+                {"type": "null"}
+              ]
+            }
+          },
+          "required": ["latitude", "longitude"],
+          "additionalProperties": false
+        },
+        "location_accuracy": {
+          "anyOf": [
+            {"type": "string", "minLength": 1, "maxLength": 200},
+            {"type": "null"}
+          ]
+        },
+        "administrative_code": {
+          "anyOf": [
+            {"type": "string", "pattern": "^[0-9]{5,6}$"},
+            {"type": "null"}
+          ]
+        },
+        "source_attribution": {
+          "anyOf": [
+            {"type": "string", "minLength": 1, "maxLength": 200},
+            {"type": "null"}
+          ]
+        },
+        "external_source_id": {
+          "anyOf": [
+            {"type": "string", "minLength": 1, "maxLength": 200},
+            {"type": "null"}
+          ]
+        },
+        "witnessed_situation": {
+          "anyOf": [
+            {"type": "integer", "enum": [1, 2]},
+            {"type": "null"}
+          ]
+        },
+        "parent_flag": {
+          "anyOf": [
+            {"type": "boolean"},
+            {"type": "null"}
+          ]
+        },
+        "child_flag": {
+          "anyOf": [
+            {"type": "boolean"},
+            {"type": "null"}
+          ]
+        },
+        "time_accuracy": {
+          "enum": ["exact", "approximate", "unknown"]
+        },
+        "sex_raw": {
+          "anyOf": [
+            {"type": "string", "minLength": 1, "maxLength": 200},
+            {"type": "null"}
+          ]
+        },
+        "group_status_raw": {
+          "anyOf": [
+            {"type": "string", "minLength": 1, "maxLength": 200},
+            {"type": "null"}
+          ]
+        },
+        "animal_count_raw": {
+          "anyOf": [
+            {"type": "string", "minLength": 1, "maxLength": 100},
+            {"type": "null"}
           ]
         }
       },

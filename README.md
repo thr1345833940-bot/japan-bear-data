@@ -1,25 +1,41 @@
 # Japan Bear Data
 
-独立的日本熊类活动报告与生息分布数据库。首版 `v0.1.0` 是供接入验证的试点数据包，包含 17 条自治体报告和 4 个环境省调查网格。每条记录保留原始日文、出处、定位到原文件的索引及精度信息。日语、简体中文、英语共享同一套实体 ID。
+独立した日本熊类活动报告与生息分布数据库。`v0.3.0` 将真实记录扩展到 26,674 条，并纳入环境省 2015–2018 年全国 5 公里分布网格 9,355 个阳性单元。数据同时提供 JSON 交换包和 SQLite 查询包；原文、来源、许可、位置精度和覆盖缺口一并保留。
+
+## 本版数据范围
+
+| 来源 | 收录 | 日期或调查期 | 主要限制 |
+| --- | ---: | --- | --- |
+| 秋田县官方「クマダス」CSV | 23,417 | 2022-04-10–2026-11-30 | 1 条物种与“野猪/鹿群”字段冲突记录隔离；坐标误差未量化 |
+| 山梨县官方 CSV | 1,638 | 2020 财年–2026-11-30 | 2025 财年 6 行因日期冲突或未命名字段被隔离；坐标误差未量化 |
+| 东京都官方 CSV | 996 | 2023-04-01–2026-06-08 | 快照发布于 2026-06-10，之后为已知缺口 |
+| 埼玉县 CC BY 开放记录 | 457 | 2024-04-11–2026-11-10 | 通过公开数据服务取得；平台提示数据可能不准确，点位误差未量化 |
+| 新潟县长冈市官方 CSV | 166 | 2014、2015 财年 | 2015 财年一条分类冲突保留为“其他” |
+| 环境省生息分布 | 9,355 个阳性 5km 网格 | 2015–2018 财年调查 | 熊种未区分；未列网格不代表没有熊 |
+
+详细区间见 [DATA_COVERAGE.md](DATA_COVERAGE.md)，机器可读定义见 `data/coverage.json`。秋田、埼玉、东京、山梨及长冈市有本版报告；神奈川、群马、富山和北海道空知目前仅登记来源线索，尚无核实许可的可再分发记录。官方警报数据也未接入，全国历史活动报告尚未建设。
 
 ## 获取数据
 
-发布到 GitHub 后，在仓库的 **Releases** 选择 `v0.1.0`。下载 `manifest.json` 和它在 `assets.sqlite.file` 标出的 SQLite 文件。需要交换或批量分析时，可下载同一清单标出的 JSON。其他清单提供山梨县、新潟县、历史报告、近期报告和生息分布子包。
+发布到 GitHub 后，在 Releases 下载 `v0.3.0` 对应清单及其引用的 JSON、SQLite 文件。全量 `manifest.json` 同时包含报告和全国生息分布数据（当前 JSON 约 85 MiB、SQLite 约 168 MiB）。区域报告包不重复携带 9,355 个网格；`manifest-jp-habitat.json` 是独立全国分布包。若客户端尚不支持跨包合并，请使用全量包。
 
 | 清单 | 内容 |
 | --- | --- |
-| `manifest.json` | 试点全包 |
-| `manifest-jp19.json` | 山梨县报告与调查样本 |
-| `manifest-jp15.json` | 新潟县长冈市历史样本 |
+| `manifest.json` | 全部来源、地区报告、全国生息分布和覆盖 |
+| `manifest-jp05.json` | 秋田县报告 |
+| `manifest-jp11.json` | 埼玉县报告 |
+| `manifest-jp13.json` | 东京都报告 |
+| `manifest-jp15.json` | 长冈市报告 |
+| `manifest-jp19.json` | 山梨县报告 |
 | `manifest-jp-history.json` | 历史活动报告 |
-| `manifest-jp-recent.json` | 近期活动报告 |
-| `manifest-jp-habitat.json` | 官方调查网格 |
+| `manifest-jp-recent.json` | 秋田县、山梨县近期报告 |
+| `manifest-jp-habitat.json` | 环境省全国 5km 阳性网格 |
 
-离线使用时，把清单与它引用的资产放在同一目录。程序接入见 [ANDROID_INTEGRATION.md](ANDROID_INTEGRATION.md) 和 [DATA_SCHEMA.md](DATA_SCHEMA.md)。
+下载与离线查询约定见 [ANDROID_INTEGRATION.md](ANDROID_INTEGRATION.md)。数据规范为 JSON Schema 2020-12 v2；SQLite `user_version` 为 2。
 
-## 本地构建和验证
+## 本地构建
 
-需要 Python 3.11 或以上。验证和构建依赖 `jsonschema`。参考安装器与离线查询仅使用 Python 标准库。
+需要 Python 3.11 或以上。
 
 ```sh
 python3 -m venv .venv
@@ -27,34 +43,22 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 python -m bear_data validate
 python -m unittest discover -s tests -v
-python -m bear_data build-release --expected-tag v0.1.0
-python -m bear_data verify-pack dist/manifest.json
-python -m bear_data install dist/manifest.json --cache .cache/client
-python -m bear_data query --cache .cache/client --region 19364 --from 2026-04-01 --to 2026-10-31
-python -m bear_data label --cache .cache/client region 19364 en
+python -m bear_data build-release --expected-tag v0.3.0
+for f in dist/manifest*.json; do python -m bear_data verify-pack "$f" || exit 1; done
 ```
 
-带坐标的查询应填写设备报告的位置精度。`--region` 与坐标同时给出时，只用于解释行政区覆盖和警报，不裁掉半径跨行政区的结果。
+## 数据解释
 
-```sh
-python -m bear_data query --cache .cache/client --region 19 \
-  --center 35.4645 138.33895 --radius-km 5 --accuracy-m 300 \
-  --from 2026-04-01 --to 2026-10-31
-```
+`complete` 只描述已处理的具体官方或获准开放数据快照，不代表该区域所有熊活动均被发现。`partial` 表示存在已知未处理记录；`gap` 表示该时间段没有已核实数据源。报告数量是收录数量，不是熊数量或遭遇概率。精度不足或数据覆盖缺失时，不提供虚假距离或安全等级。
 
-## 覆盖与维护
-
-山梨县样本包括 2026 年 4 月至 10 月的 9 条报告。长冈市样本来自 2014 和 2015 财年文件。分布层包含 2015–2018 财年调查中的山梨县 4 个约 5 公里网格。当前开放数据 CSV 有发布滞后，试点包也只选录了少量记录。没有记录或警报的数据区间应显示覆盖状态，报告数量和点位用于历史参考。参见 [DATA_COVERAGE.md](DATA_COVERAGE.md)。
-
-- [来源索引](DATA_SOURCES.md) · [数据授权](DATA_LICENSES.md)
-- [复核规程](VALIDATION_GUIDE.md) · [国际化](I18N_GUIDE.md)
-- [同步与发布](UPDATE_PIPELINE.md) · [进度与接手](PROGRESS.md)
-- [测试记录](TEST_REPORT.md) · [版本记录](CHANGELOG.md)
+- [来源索引](DATA_SOURCES.md) · [授权与署名](DATA_LICENSES.md) · [数据规范](DATA_SCHEMA.md)
+- [复核规程](VALIDATION_GUIDE.md) · [同步与发布](UPDATE_PIPELINE.md)
+- [进度与续作](PROGRESS.md) · [测试记录](TEST_REPORT.md) · [更新记录](CHANGELOG.md)
 
 ## 日本語
 
-自治体のクマ類出没報告と環境省の分布調査を扱う独立データベースです。試行版には山梨県・長岡市の報告17件と山梨県内の分布メッシュ4件を収録しています。対象期間、位置の精度と出典は同梱の JSON・SQLite で確認できます。
+Japan Bear Data は、自治体のクマ活動記録と環境省の生息分布調査を扱う独立データセットです。v0.3.0 は確認済みの活動記録26,674件と、全国の陽性5kmメッシュ9,355件を収録します。対象期間、出典、位置精度、未収録期間は各パッケージの manifest に記録します。未掲載記録はクマの不在を意味しません。
 
 ## English
 
-An independent exchange dataset for Japanese bear activity reports and official distribution surveys. The pilot release includes 17 published reports and four survey cells. The release manifests document source attribution, coverage, schema compatibility and SHA-256 checksums.
+Japan Bear Data is an independent dataset of published bear activity reports and official distribution surveys. Version 0.3.0 contains 26,674 activity reports and 9,355 positive national 5-km survey cells. Manifests document sources, location precision, exclusions, and coverage gaps. Missing records do not establish bear absence.

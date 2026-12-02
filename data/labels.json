@@ -169,6 +169,196 @@
       "ja": "丹波山村",
       "zh-Hans": "丹波山村",
       "en": "Tabayama Village"
+    },
+    "11327": {
+      "ja": "越生町"
+    },
+    "11369": {
+      "ja": "東秩父村"
+    },
+    "11365": {
+      "ja": "小鹿野町"
+    },
+    "11207": {
+      "ja": "秩父市"
+    },
+    "11363": {
+      "ja": "長瀞町"
+    },
+    "11209": {
+      "ja": "飯能市"
+    },
+    "11362": {
+      "ja": "皆野町"
+    },
+    "11225": {
+      "ja": "入間市"
+    },
+    "11383": {
+      "ja": "神川町"
+    },
+    "11349": {
+      "ja": "ときがわ町"
+    },
+    "11361": {
+      "ja": "横瀬町"
+    },
+    "11408": {
+      "ja": "寄居町"
+    },
+    "11211": {
+      "ja": "本庄市"
+    },
+    "11242": {
+      "ja": "日高市"
+    },
+    "11218": {
+      "ja": "深谷市"
+    },
+    "05": {
+      "ja": "秋田県",
+      "zh-Hans": "秋田县",
+      "en": "Akita Prefecture"
+    },
+    "05201": {
+      "ja": "秋田市",
+      "zh-Hans": "秋田市",
+      "en": "Akita-shi"
+    },
+    "05202": {
+      "ja": "能代市",
+      "zh-Hans": "能代市",
+      "en": "Noshiro-shi"
+    },
+    "05203": {
+      "ja": "横手市",
+      "zh-Hans": "横手市",
+      "en": "Yokote-shi"
+    },
+    "05204": {
+      "ja": "大館市",
+      "zh-Hans": "大馆市",
+      "en": "Odate-shi"
+    },
+    "05206": {
+      "ja": "男鹿市",
+      "zh-Hans": "男鹿市",
+      "en": "Oga-shi"
+    },
+    "05207": {
+      "ja": "湯沢市",
+      "zh-Hans": "汤泽市",
+      "en": "Yuzawa-shi"
+    },
+    "05209": {
+      "ja": "鹿角市",
+      "zh-Hans": "鹿角市",
+      "en": "Kazuno-shi"
+    },
+    "05210": {
+      "ja": "由利本荘市",
+      "zh-Hans": "由利本庄市",
+      "en": "Yurihonjo-shi"
+    },
+    "05211": {
+      "ja": "潟上市",
+      "zh-Hans": "潟上市",
+      "en": "Katagami-shi"
+    },
+    "05212": {
+      "ja": "大仙市",
+      "zh-Hans": "大仙市",
+      "en": "Daisen-shi"
+    },
+    "05213": {
+      "ja": "北秋田市",
+      "zh-Hans": "北秋田市",
+      "en": "Kitaakita-shi"
+    },
+    "05214": {
+      "ja": "にかほ市",
+      "zh-Hans": "仁贺保市",
+      "en": "Nikaho-shi"
+    },
+    "05215": {
+      "ja": "仙北市",
+      "zh-Hans": "仙北市",
+      "en": "Semboku-shi"
+    },
+    "05303": {
+      "ja": "小坂町",
+      "zh-Hans": "小坂町",
+      "en": "Kosaka-machi"
+    },
+    "05327": {
+      "ja": "上小阿仁村",
+      "zh-Hans": "上小阿仁村",
+      "en": "Kamikoani-mura"
+    },
+    "05346": {
+      "ja": "藤里町",
+      "zh-Hans": "藤里町",
+      "en": "Fujisato-machi"
+    },
+    "05348": {
+      "ja": "三種町",
+      "zh-Hans": "三种町",
+      "en": "Mitane-cho"
+    },
+    "05349": {
+      "ja": "八峰町",
+      "zh-Hans": "八峰町",
+      "en": "Happo-cho"
+    },
+    "05361": {
+      "ja": "五城目町",
+      "zh-Hans": "五城目町",
+      "en": "Gojome-machi"
+    },
+    "05363": {
+      "ja": "八郎潟町",
+      "zh-Hans": "八郎潟町",
+      "en": "Hachirogata-machi"
+    },
+    "05366": {
+      "ja": "井川町",
+      "zh-Hans": "井川町",
+      "en": "Ikawa-machi"
+    },
+    "05368": {
+      "ja": "大潟村",
+      "zh-Hans": "大潟村",
+      "en": "Ogata-mura"
+    },
+    "05434": {
+      "ja": "美郷町",
+      "zh-Hans": "美乡町",
+      "en": "Misato-cho"
+    },
+    "05463": {
+      "ja": "羽後町",
+      "zh-Hans": "羽后町",
+      "en": "Ugo-machi"
+    },
+    "05464": {
+      "ja": "東成瀬村",
+      "zh-Hans": "东成濑村",
+      "en": "Higashinaruse-mura"
+    },
+    "01": {
+      "ja": "北海道",
+      "zh-Hans": "北海道",
+      "en": "Hokkaido"
+    },
+    "10": {
+      "ja": "群馬県",
+      "zh-Hans": "群马县",
+      "en": "Gunma Prefecture"
+    },
+    "17": {
+      "ja": "富山県",
+      "zh-Hans": "富山县",
+      "en": "Toyama Prefecture"
     }
   },
   "event_type": {
@@ -269,9 +459,9 @@
   },
   "source": {
     "yamanashi.pref.sightings": {
-      "ja": "ツキノワグマ出没・目撃情報（令和８年度）",
-      "zh-Hans": "山梨县亚洲黑熊出没与目击 CSV（2026 财年）",
-      "en": "Yamanashi Asian black bear report CSV (FY2026)"
+      "ja": "ツキノワグマ出没・目撃情報（令和2〜8年度）",
+      "zh-Hans": "山梨县亚洲黑熊出没与目击官方记录",
+      "en": "Yamanashi official Asian black bear reports"
     },
     "nagaoka.city.bear": {
       "ja": "クマ出没情報",
@@ -287,6 +477,36 @@
       "ja": "ツキノワグマ出没に対する注意について",
       "zh-Hans": "山梨县亚洲黑熊出没注意信息",
       "en": "Yamanashi Asian black bear notices"
+    },
+    "tokyo.metro.sightings": {
+      "ja": "東京都ツキノワグマ目撃等情報一覧",
+      "zh-Hans": "东京都亚洲黑熊目击等信息列表",
+      "en": "Tokyo bear sighting and activity reports"
+    },
+    "saitama.pref.sightings": {
+      "ja": "埼玉県ツキノワグマ出没マップデータ",
+      "zh-Hans": "埼玉县亚洲黑熊出没地图数据",
+      "en": "Saitama bear report map data"
+    },
+    "akita.pref.kumadas": {
+      "ja": "秋田県「クマダス」",
+      "zh-Hans": "秋田县“熊出没地图系统（Kumadas）”",
+      "en": "Akita Prefecture Kumadas bear reports"
+    },
+    "gunma.pref.kuma-map": {
+      "ja": "群馬県クマ出没マップ",
+      "zh-Hans": "群马县熊出没地图",
+      "en": "Gunma bear sightings map"
+    },
+    "toyama.pref.kumap": {
+      "ja": "富山県「クマっぷ」",
+      "zh-Hans": "富山县“Kumappu”熊出没地图",
+      "en": "Toyama Kumappu bear reports"
+    },
+    "hokkaido.sorachi.bear-reports": {
+      "ja": "北海道 空知ヒグマ情報",
+      "zh-Hans": "北海道空知地区棕熊信息",
+      "en": "Hokkaido Sorachi brown bear reports"
     }
   },
   "source_organization": {
@@ -309,33 +529,98 @@
       "ja": "山梨県 森林環境部 自然共生推進課",
       "zh-Hans": "山梨县森林环境部自然共生推进课",
       "en": "Yamanashi Prefecture, Nature Conservation Division"
+    },
+    "tokyo.metro.sightings": {
+      "ja": "東京都環境局",
+      "zh-Hans": "东京都环境局",
+      "en": "Tokyo Metropolitan Government, Bureau of Environment"
+    },
+    "saitama.pref.sightings": {
+      "ja": "埼玉県（Sharp9110 オープンデータ提供経由）",
+      "zh-Hans": "埼玉县（通过 Sharp9110 开放数据提供）",
+      "en": "Saitama Prefecture (via Sharp9110 open data)"
     }
   },
   "coverage": {
-    "yamanashi.fy2026.sample": {
-      "ja": "県のCSVから9件を抽出。直近1か月は配布元の対象外。",
-      "zh-Hans": "从县级 CSV 选录 9 条。发布方的 CSV 不含最近一个月。",
-      "en": "Nine records selected from the prefectural CSV. The publisher excludes the latest month."
+    "yamanashi.fy2020.history": {
+      "ja": "令和2年度の県公式CSV全150件を収録。",
+      "zh-Hans": "已收录山梨县2020财年官方 CSV 的全部150条记录；不代表所有熊活动都被发现。",
+      "en": "All 150 rows in Yamanashi’s official FY2020 CSV are included; this does not mean every bear event was detected."
     },
-    "yamanashi.fy2026.gap": {
-      "ja": "収録範囲の最終日以降。県の最新情報は公式ページで確認。",
-      "zh-Hans": "本包最近一条记录之后的数据缺失。最新信息见县官方页面。",
-      "en": "After the last included event date. See the prefecture's official page for newer reports."
+    "yamanashi.fy2021.history": {
+      "ja": "令和3年度の県公式CSV全154件を収録。",
+      "zh-Hans": "已收录山梨县2021财年官方 CSV 的全部154条记录；不代表所有熊活动都被发现。",
+      "en": "All 154 rows in Yamanashi’s official FY2021 CSV are included; this does not mean every bear event was detected."
     },
-    "nagaoka.fy2014.sample": {
-      "ja": "長岡市の2014年度CSVから4件を抽出。",
-      "zh-Hans": "从长冈市 2014 财年 CSV 选录 4 条。",
-      "en": "Four records selected from Nagaoka's FY2014 CSV."
+    "yamanashi.fy2022.history": {
+      "ja": "令和4年度の県公式CSV全117件を収録。",
+      "zh-Hans": "已收录山梨县2022财年官方 CSV 的全部117条记录；不代表所有熊活动都被发现。",
+      "en": "All 117 rows in Yamanashi’s official FY2022 CSV are included; this does not mean every bear event was detected."
     },
-    "nagaoka.fy2015.sample": {
-      "ja": "長岡市の2015年度CSVから4件を抽出。",
-      "zh-Hans": "从长冈市 2015 财年 CSV 选录 4 条。",
-      "en": "Four records selected from Nagaoka's FY2015 CSV."
+    "yamanashi.fy2023.history": {
+      "ja": "令和5年度の県公式CSV全172件を収録。",
+      "zh-Hans": "已收录山梨县2023财年官方 CSV 的全部172条记录；不代表所有熊活动都被发现。",
+      "en": "All 172 rows in Yamanashi’s official FY2023 CSV are included; this does not mean every bear event was detected."
     },
-    "yamanashi.habitat2019.sample": {
-      "ja": "2015〜2018年度調査の山梨県内4メッシュ。",
-      "zh-Hans": "2015–2018 财年调查在山梨县内的 4 个网格。",
-      "en": "Four Yamanashi cells from the FY2015–2018 survey."
+    "yamanashi.fy2024.history": {
+      "ja": "令和6年度の県公式CSV全315件を収録。",
+      "zh-Hans": "已收录山梨县2024财年官方 CSV 的全部315条记录；不代表所有熊活动都被发现。",
+      "en": "All 315 rows in Yamanashi’s official FY2024 CSV are included; this does not mean every bear event was detected."
+    },
+    "yamanashi.fy2025.history": {
+      "ja": "令和7年度の県公式CSVから346件を収録。日付欄が矛盾する5行と未定義列に値のある1行は、行ハッシュ付きで隔離。",
+      "zh-Hans": "已收录山梨县2025财年官方 CSV 中可解析的346条；5条日期字段冲突、1条存在未命名列值的记录已按行哈希隔离。",
+      "en": "346 parseable reports from Yamanashi’s official FY2025 CSV are included. Five date conflicts and one row with an unnamed-column value are quarantined by row hash."
+    },
+    "yamanashi.fy2026.annual.recent": {
+      "ja": "令和8年度の年次CSVから315件を収録。最新月分は別ファイルで配布。",
+      "zh-Hans": "已收录山梨县2026财年年度 CSV 的315条记录；最近一个月另行发布。",
+      "en": "315 rows from Yamanashi’s official FY2026 annual CSV are included; the latest month is published separately."
+    },
+    "yamanashi.fy2026.month.recent": {
+      "ja": "県の直近1か月CSVから2026年11月3日〜30日の69件を収録。",
+      "zh-Hans": "已收录山梨县最近一个月 CSV 中2026年11月3日至30日的69条记录。",
+      "en": "All 69 rows dated November 3–30, 2026 in Yamanashi’s latest-month CSV are included."
+    },
+    "yamanashi.fy2026.current.gap": {
+      "ja": "2026年12月1日以降を対象とする確認済み報告データは未収録。公開には遅れがあり得る。",
+      "zh-Hans": "尚无覆盖2026年12月1日之后的已核实报告数据；官方发布可能滞后。",
+      "en": "No verified report source covering dates after December 1, 2026 was available; official publication may lag events."
+    },
+    "nagaoka.fy2014.history": {
+      "ja": "長岡市の2014年度公式CSV全95件を収録。",
+      "zh-Hans": "已收录长冈市2014财年官方 CSV 的全部95条记录。",
+      "en": "All 95 rows in Nagaoka’s official FY2014 CSV are included."
+    },
+    "nagaoka.fy2015.history": {
+      "ja": "長岡市の2015年度公式CSV全71件を収録。分類が一致しない1件は原文を残して「その他」とした。",
+      "zh-Hans": "已收录长冈市2015财年官方 CSV 的全部71条记录；其中1条分类字段不一致，保留原文并归为“其他”。",
+      "en": "All 71 rows in Nagaoka’s official FY2015 CSV are included. One conflicting category row is preserved as “other”."
+    },
+    "tokyo.snapshot.history": {
+      "ja": "2026年6月10日公開CSVの空行を除く996件を収録。これは公開ファイルの範囲であり、発見全件を保証しない。",
+      "zh-Hans": "已收录东京2026年6月10日公开 CSV 的全部996条非空记录；这表示文件覆盖完整，不保证发现了所有熊活动。",
+      "en": "All 996 nonblank rows in Tokyo’s June 10, 2026 CSV are included; this describes file coverage, not complete wildlife detection."
+    },
+    "tokyo.after-snapshot.gap": {
+      "ja": "確認したCSVの最終イベント日は2026年6月8日。それ以降の報告データは未確認。",
+      "zh-Hans": "已核验 CSV 的最后事件日期为2026年6月8日；之后的报告数据尚未核实。",
+      "en": "The reviewed CSV ends with events on June 8, 2026; later report data has not been verified."
+    },
+    "moe.bear2019.national.habitat": {
+      "ja": "環境省の公式照会で返された2015〜2018年度の陽性5kmメッシュ9,355件を収録。未掲載メッシュは不在証拠ではない。",
+      "zh-Hans": "已收录环境省官方查询返回的2015—2018财年9,355个阳性5公里网格；未列出不代表没有熊。",
+      "en": "All 9,355 positive 5-km meshes returned by the official 2015–2018 query are included. Unlisted meshes are not evidence of absence."
+    },
+    "saitama.snapshot.history": {
+      "ja": "埼玉県資料に由来する CC BY 公開フィードの全457件を収録。公開ファイルの範囲であり、すべての熊活動の把握を意味しない。",
+      "zh-Hans": "已收录来源标注为埼玉县的 CC BY 开放数据快照全部457条记录；这只表示快照文件完整，不代表所有熊活动都被发现。",
+      "en": "All 457 CC BY feed rows attributed to Saitama Prefecture are included. This is snapshot coverage, not complete wildlife detection."
+    },
+    "saitama.after-snapshot.gap": {
+      "ja": "確認済みオープンデータスナップショットの最終日は2026年11月10日。それ以降の報告は未確認。",
+      "zh-Hans": "已核验开放数据快照的最后事件日期为2026年11月10日；之后的报告尚未核实。",
+      "en": "The reviewed open-data snapshot ends with events dated November 10, 2026; later reports have not been verified."
     }
   }
 }

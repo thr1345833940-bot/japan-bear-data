@@ -1,8 +1,170 @@
 [
   {
-    "code": "JP",
-    "parent_code": null,
-    "name_raw": "日本",
+    "code": "01",
+    "parent_code": "JP",
+    "name_raw": "北海道",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "05",
+    "parent_code": "JP",
+    "name_raw": "秋田県",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "05201",
+    "parent_code": "05",
+    "name_raw": "秋田市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05202",
+    "parent_code": "05",
+    "name_raw": "能代市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05203",
+    "parent_code": "05",
+    "name_raw": "横手市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05204",
+    "parent_code": "05",
+    "name_raw": "大館市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05206",
+    "parent_code": "05",
+    "name_raw": "男鹿市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05207",
+    "parent_code": "05",
+    "name_raw": "湯沢市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05209",
+    "parent_code": "05",
+    "name_raw": "鹿角市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05210",
+    "parent_code": "05",
+    "name_raw": "由利本荘市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05211",
+    "parent_code": "05",
+    "name_raw": "潟上市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05212",
+    "parent_code": "05",
+    "name_raw": "大仙市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05213",
+    "parent_code": "05",
+    "name_raw": "北秋田市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05214",
+    "parent_code": "05",
+    "name_raw": "にかほ市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05215",
+    "parent_code": "05",
+    "name_raw": "仙北市",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05303",
+    "parent_code": "05",
+    "name_raw": "小坂町",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05327",
+    "parent_code": "05",
+    "name_raw": "上小阿仁村",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05346",
+    "parent_code": "05",
+    "name_raw": "藤里町",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05348",
+    "parent_code": "05",
+    "name_raw": "三種町",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05349",
+    "parent_code": "05",
+    "name_raw": "八峰町",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05361",
+    "parent_code": "05",
+    "name_raw": "五城目町",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05363",
+    "parent_code": "05",
+    "name_raw": "八郎潟町",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05366",
+    "parent_code": "05",
+    "name_raw": "井川町",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05368",
+    "parent_code": "05",
+    "name_raw": "大潟村",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05434",
+    "parent_code": "05",
+    "name_raw": "美郷町",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05463",
+    "parent_code": "05",
+    "name_raw": "羽後町",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "05464",
+    "parent_code": "05",
+    "name_raw": "東成瀬村",
+    "name_url": "https://www.env.go.jp/content/900449188.pdf"
+  },
+  {
+    "code": "10",
+    "parent_code": "JP",
+    "name_raw": "群馬県",
     "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
   },
   {
@@ -10,6 +172,96 @@
     "parent_code": "JP",
     "name_raw": "埼玉県",
     "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "11207",
+    "parent_code": "11",
+    "name_raw": "秩父市",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11209",
+    "parent_code": "11",
+    "name_raw": "飯能市",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11211",
+    "parent_code": "11",
+    "name_raw": "本庄市",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11218",
+    "parent_code": "11",
+    "name_raw": "深谷市",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11225",
+    "parent_code": "11",
+    "name_raw": "入間市",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11242",
+    "parent_code": "11",
+    "name_raw": "日高市",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11327",
+    "parent_code": "11",
+    "name_raw": "越生町",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11349",
+    "parent_code": "11",
+    "name_raw": "ときがわ町",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11361",
+    "parent_code": "11",
+    "name_raw": "横瀬町",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11362",
+    "parent_code": "11",
+    "name_raw": "皆野町",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11363",
+    "parent_code": "11",
+    "name_raw": "長瀞町",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11365",
+    "parent_code": "11",
+    "name_raw": "小鹿野町",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11369",
+    "parent_code": "11",
+    "name_raw": "東秩父村",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11383",
+    "parent_code": "11",
+    "name_raw": "神川町",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
+  },
+  {
+    "code": "11408",
+    "parent_code": "11",
+    "name_raw": "寄居町",
+    "name_url": "https://dataset.address-br.digital.go.jp/"
   },
   {
     "code": "13",
@@ -30,15 +282,21 @@
     "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
   },
   {
-    "code": "19",
-    "parent_code": "JP",
-    "name_raw": "山梨県",
-    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
-  },
-  {
     "code": "15202",
     "parent_code": "15",
     "name_raw": "長岡市",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "17",
+    "parent_code": "JP",
+    "name_raw": "富山県",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
+  },
+  {
+    "code": "19",
+    "parent_code": "JP",
+    "name_raw": "山梨県",
     "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
   },
   {
@@ -202,5 +460,11 @@
     "parent_code": "19",
     "name_raw": "丹波山村",
     "name_url": "https://www.pref.yamanashi.jp/documents/63300/s060507syozaitikodo.pdf"
+  },
+  {
+    "code": "JP",
+    "parent_code": null,
+    "name_raw": "日本",
+    "name_url": "https://www.e-stat.go.jp/municipalities/cities/areacode"
   }
 ]

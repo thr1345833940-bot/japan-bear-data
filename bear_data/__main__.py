@@ -42,6 +42,7 @@ def arguments(argv=None):
     sync_cmd = sub.add_parser("sync", help="stage recent source updates for review")
     sync_cmd.add_argument("--out", type=Path, default=Path(".cache/sync"))
     sync_cmd.add_argument("--input", type=Path, help="replay a local upstream CSV")
+    sync_cmd.add_argument("--source", help="only synchronize this configured source ID")
 
     install_cmd = sub.add_parser("install", help="check and atomically install the SQLite asset")
     install_cmd.add_argument("manifest", help="local manifest path or HTTPS URL")
@@ -91,7 +92,7 @@ def execute(args):
         return verify_pack(args.manifest)
     if command == "sync":
         from .sync import stage_updates
-        return stage_updates(args.out, args.input)
+        return stage_updates(args.out, args.input, args.source)
     if command == "install":
         path = install(args.manifest, args.cache, expected_scope=args.scope, allow_loopback=args.allow_loopback_http)
         return {"installed": str(path)}

@@ -1,75 +1,305 @@
 [
   {
-    "id": "yamanashi.fy2026.sample",
-    "layer": "recent",
-    "source_id": "yamanashi.pref.sightings",
-    "region_code": "19",
-    "starts_on": "2026-04-02",
-    "ends_on": "2026-10-30",
-    "status": "sample",
+    "id": "akita.archive.history",
+    "layer": "history",
+    "source_id": "akita.pref.kumadas",
+    "region_code": "05",
+    "starts_on": "2022-04-10",
+    "ends_on": "2025-03-31",
+    "status": "partial",
     "event_types": [
-      "sighting",
-      "human_injury"
+      "crop_damage",
+      "human_injury",
+      "other_sign",
+      "sighting"
     ],
-    "checked_on": "2026-11-30",
-    "note": "県のCSVから9件を抽出。直近1か月は配布元の対象外。"
+    "checked_on": "2026-12-03",
+    "note": "官方 CKAN 当前快照中，2025 财年以前的可解析熊类报告 6344 条；1 条物种与群体字段冲突记录已隔离。快照最早记录为 2022-04-10，早于该日的资料未纳入。"
   },
   {
-    "id": "yamanashi.fy2026.gap",
+    "id": "akita.current.recent",
     "layer": "recent",
-    "source_id": "yamanashi.pref.sightings",
-    "region_code": "19",
-    "starts_on": "2026-10-31",
+    "source_id": "akita.pref.kumadas",
+    "region_code": "05",
+    "starts_on": "2025-04-01",
     "ends_on": "2026-11-30",
+    "status": "complete",
+    "event_types": [
+      "crop_damage",
+      "human_injury",
+      "other_sign",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "当前月更快照中 2025-04-01 至 2026-11-30 的 17073 条可解析熊类报告；该区间内未发现结构/字段异常。"
+  },
+  {
+    "id": "akita.after-snapshot.gap",
+    "layer": "recent",
+    "source_id": "akita.pref.kumadas",
+    "region_code": "05",
+    "starts_on": "2026-12-01",
+    "ends_on": "2026-12-03",
     "status": "gap",
     "event_types": [
-      "sighting",
-      "human_injury"
+      "crop_damage",
+      "human_injury",
+      "other_sign",
+      "sighting"
     ],
-    "checked_on": "2026-11-30",
-    "note": "収録範囲の最終日以降。県の最新情報は公式ページで確認。"
+    "checked_on": "2026-12-03",
+    "note": "数据快照截止于2026-11-30；此后截至本次检查日没有已核验快照。"
   },
   {
-    "id": "nagaoka.fy2014.sample",
+    "id": "saitama.snapshot.history",
+    "layer": "history",
+    "source_id": "saitama.pref.sightings",
+    "region_code": "11",
+    "starts_on": "2024-04-11",
+    "ends_on": "2026-11-10",
+    "status": "complete",
+    "event_types": [
+      "capture",
+      "human_injury",
+      "other",
+      "other_sign",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "埼玉県資料に由来する CC BY 公開フィードの全457件を収録。公開ファイルの範囲であり、すべての熊活動の把握を意味しない。"
+  },
+  {
+    "id": "saitama.after-snapshot.gap",
+    "layer": "history",
+    "source_id": "saitama.pref.sightings",
+    "region_code": "11",
+    "starts_on": "2026-11-11",
+    "ends_on": "2026-12-03",
+    "status": "gap",
+    "event_types": [
+      "capture",
+      "human_injury",
+      "other",
+      "other_sign",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "確認済みオープンデータスナップショットの最終日は2026年11月10日。それ以降の報告は未確認。"
+  },
+  {
+    "id": "tokyo.snapshot.history",
+    "layer": "history",
+    "source_id": "tokyo.metro.sightings",
+    "region_code": "13",
+    "starts_on": "2023-04-01",
+    "ends_on": "2026-06-08",
+    "status": "complete",
+    "event_types": [
+      "camera",
+      "capture",
+      "other_sign",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "2026年6月10日公開CSVの空行を除く996件を収録。これは公開ファイルの範囲であり、発見全件を保証しない。"
+  },
+  {
+    "id": "tokyo.after-snapshot.gap",
+    "layer": "history",
+    "source_id": "tokyo.metro.sightings",
+    "region_code": "13",
+    "starts_on": "2026-06-09",
+    "ends_on": "2026-12-03",
+    "status": "gap",
+    "event_types": [
+      "camera",
+      "capture",
+      "other_sign",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "確認したCSVの最終イベント日は2026年6月8日。それ以降の報告データは未確認。"
+  },
+  {
+    "id": "nagaoka.fy2014.history",
     "layer": "history",
     "source_id": "nagaoka.city.bear",
     "region_code": "15202",
-    "starts_on": "2014-06-16",
-    "ends_on": "2014-07-25",
-    "status": "sample",
+    "starts_on": "2014-04-01",
+    "ends_on": "2015-03-31",
+    "status": "complete",
     "event_types": [
+      "droppings",
+      "other_sign",
       "sighting",
       "tracks"
     ],
-    "checked_on": "2026-11-30",
-    "note": "長岡市の2014年度CSVから4件を抽出。"
+    "checked_on": "2026-12-03",
+    "note": "長岡市の2014年度公式CSV全95件を収録。"
   },
   {
-    "id": "nagaoka.fy2015.sample",
+    "id": "nagaoka.fy2015.history",
     "layer": "history",
     "source_id": "nagaoka.city.bear",
     "region_code": "15202",
-    "starts_on": "2015-10-07",
-    "ends_on": "2016-03-30",
-    "status": "sample",
+    "starts_on": "2015-04-01",
+    "ends_on": "2016-03-31",
+    "status": "complete",
     "event_types": [
+      "droppings",
+      "other",
+      "other_sign",
       "sighting",
-      "tracks",
-      "droppings"
+      "tracks"
     ],
-    "checked_on": "2026-11-30",
-    "note": "長岡市の2015年度CSVから4件を抽出。"
+    "checked_on": "2026-12-03",
+    "note": "長岡市の2015年度公式CSV全71件を収録。分類が一致しない1件は原文を残して「その他」とした。"
   },
   {
-    "id": "yamanashi.habitat2019.sample",
+    "id": "yamanashi.fy2020.history",
+    "layer": "history",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2020-04-01",
+    "ends_on": "2021-03-31",
+    "status": "complete",
+    "event_types": [
+      "human_injury",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "令和2年度の県公式CSV全150件を収録。"
+  },
+  {
+    "id": "yamanashi.fy2021.history",
+    "layer": "history",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2021-04-01",
+    "ends_on": "2022-03-31",
+    "status": "complete",
+    "event_types": [
+      "human_injury",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "令和3年度の県公式CSV全154件を収録。"
+  },
+  {
+    "id": "yamanashi.fy2022.history",
+    "layer": "history",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2022-04-01",
+    "ends_on": "2023-03-31",
+    "status": "complete",
+    "event_types": [
+      "human_injury",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "令和4年度の県公式CSV全117件を収録。"
+  },
+  {
+    "id": "yamanashi.fy2023.history",
+    "layer": "history",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2023-04-01",
+    "ends_on": "2024-03-31",
+    "status": "complete",
+    "event_types": [
+      "human_injury",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "令和5年度の県公式CSV全172件を収録。"
+  },
+  {
+    "id": "yamanashi.fy2024.history",
+    "layer": "history",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2024-04-01",
+    "ends_on": "2025-03-31",
+    "status": "complete",
+    "event_types": [
+      "human_injury",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "令和6年度の県公式CSV全315件を収録。"
+  },
+  {
+    "id": "yamanashi.fy2025.history",
+    "layer": "history",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2025-04-01",
+    "ends_on": "2026-03-31",
+    "status": "partial",
+    "event_types": [
+      "human_injury",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "令和7年度の県公式CSVから346件を収録。日付欄が矛盾する5行と未定義列に値のある1行は、行ハッシュ付きで隔離。"
+  },
+  {
+    "id": "yamanashi.fy2026.annual.recent",
+    "layer": "recent",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2026-04-01",
+    "ends_on": "2026-11-02",
+    "status": "complete",
+    "event_types": [
+      "human_injury",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "令和8年度の年次CSVから315件を収録。最新月分は別ファイルで配布。"
+  },
+  {
+    "id": "yamanashi.fy2026.month.recent",
+    "layer": "recent",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2026-11-03",
+    "ends_on": "2026-11-30",
+    "status": "complete",
+    "event_types": [
+      "human_injury",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "県の直近1か月CSVから2026年11月3日〜30日の69件を収録。"
+  },
+  {
+    "id": "yamanashi.fy2026.current.gap",
+    "layer": "recent",
+    "source_id": "yamanashi.pref.sightings",
+    "region_code": "19",
+    "starts_on": "2026-12-01",
+    "ends_on": "2026-12-03",
+    "status": "gap",
+    "event_types": [
+      "human_injury",
+      "sighting"
+    ],
+    "checked_on": "2026-12-03",
+    "note": "2026年12月1日以降を対象とする確認済み報告データは未収録。公開には遅れがあり得る。"
+  },
+  {
+    "id": "moe.bear2019.national.habitat",
     "layer": "habitat",
     "source_id": "moe.biodic.bear2019",
-    "region_code": "19",
+    "region_code": "JP",
     "starts_on": "2015-04-01",
     "ends_on": "2019-03-31",
-    "status": "sample",
+    "status": "complete",
     "event_types": [],
-    "checked_on": "2026-11-30",
-    "note": "2015〜2018年度調査の山梨県内4メッシュ。"
+    "checked_on": "2026-12-03",
+    "note": "環境省の公式照会で返された2015〜2018年度の陽性5kmメッシュ9,355件を収録。未掲載メッシュは不在証拠ではない。"
   }
 ]

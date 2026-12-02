@@ -95,8 +95,12 @@ def read_snapshot(root=ROOT):
             dataset["habitat"].extend(records)
         else:
             records, issues = parse_activities(evidence, source, resource, options, regions, reviewed=True)
-            if issues:
-                raise ValueError(f"reviewed input has unresolved issues: {options['file']}: {issues}")
+            expected_exclusions = options.get("excluded_rows", [])
+            if issues != expected_exclusions:
+                raise ValueError(
+                    f"reviewed input issue list changed: {options['file']}: "
+                    f"expected {expected_exclusions}, found {issues}"
+                )
             dataset["activities"].extend(records)
         if sorted(r["source_locator"] for r in records) != sorted(options["reviewed_locators"]):
             raise ValueError(f"reviewed row list changed: {options['file']}")

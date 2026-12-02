@@ -7,7 +7,9 @@ from .core import LAYERS, scope_id
 from . import MANIFEST_VERSION, SCHEMA_VERSION
 
 MAX_MANIFEST_BYTES = 1024 * 1024
-MAX_ASSET_BYTES = 100 * 1024 * 1024
+# A national SQLite snapshot with all current official report text is larger
+# than 100 MiB. Keep the ceiling bounded while allowing the verified pilot.
+MAX_ASSET_BYTES = 256 * 1024 * 1024
 FILE_NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,139}")
 SHA256 = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}")
