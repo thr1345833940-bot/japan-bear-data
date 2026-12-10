@@ -33,6 +33,8 @@ def arguments(argv=None):
     build_cmd = sub.add_parser("build", help="build one scoped snapshot")
     build_cmd.add_argument("--out", type=Path, default=Path("dist"))
     source_options(build_cmd)
+    mobile_cmd = sub.add_parser("build-mobile", help="build the national Android download")
+    mobile_cmd.add_argument("--out", type=Path, default=Path("dist"))
     release_cmd = sub.add_parser("build-release", help="build all release snapshots")
     release_cmd.add_argument("--out", type=Path, default=Path("dist"))
     release_cmd.add_argument("--expected-tag")
@@ -84,6 +86,10 @@ def execute(args):
         from .dataset import read_snapshot, subset
         from .release import build_pack
         return {"manifest": str(build_pack(subset(read_snapshot(), args.prefecture, args.layer), args.out))}
+    if command == "build-mobile":
+        from .dataset import read_snapshot, subset
+        from .mobile import build_mobile_pack
+        return {"manifest": str(build_mobile_pack(subset(read_snapshot(), None, "all"), args.out))}
     if command == "build-release":
         from .release import build_release
         return {"manifests": list(map(str, build_release(args.out, args.expected_tag)))}
