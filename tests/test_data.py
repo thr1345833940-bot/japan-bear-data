@@ -61,6 +61,8 @@ class DataTests(unittest.TestCase):
             directory = Path(temp)
             manifest_path = build_mobile_pack(subset(self.dataset, None, "all"), directory)
             manifest = read_json(manifest_path)
+            self.assertEqual({s["id"] for s in manifest["sources"]},
+                             {s["id"] for s in self.dataset["sources"] if s["reuse"] == "allowed"})
             self.assertEqual(verify_pack(manifest_path)["counts"], {
                 "history": 9217, "recent": 17457, "habitat": 9355, "alerts": 0,
             })

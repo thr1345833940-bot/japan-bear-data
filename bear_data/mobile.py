@@ -12,7 +12,7 @@ from .consumer import open_snapshot, stream_asset, verify_database
 from .core import json_bytes, read_json
 from .dataset import validate_snapshot
 from .manifest import validate_manifest
-from .release import describe_file, layer_metadata, write_sqlite
+from .release import describe_file, layer_metadata, pick, write_sqlite
 
 
 def build_mobile_pack(dataset, directory):
@@ -39,6 +39,10 @@ def build_mobile_pack(dataset, directory):
             "release": release,
             "layers": layers,
             "counts": {layer: info["record_count"] for layer, info in layers.items()},
+            "sources": [
+                pick(source, "id organization_raw title_raw url license_id license_url terms_url attribution")
+                for source in dataset["sources"] if source["reuse"] == "allowed"
+            ],
             "assets": {"sqlite": describe_file(database), "sqlite_gzip": describe_file(compressed)},
         }
         manifest_path = staging / "manifest-mobile.json"
