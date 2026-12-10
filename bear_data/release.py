@@ -1,5 +1,7 @@
 """Build downloadable JSON and portable SQLite data packs."""
 
+import hashlib
+import json
 import os
 import sqlite3
 from contextlib import closing
@@ -7,13 +9,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from . import APPLICATION_ID, MANIFEST_VERSION, SCHEMA_VERSION
-from .core import LAYERS, ROOT, date_bounds, digest, fingerprint, json_bytes, read_json, scope_id
+from .core import LAYERS, ROOT, date_bounds, fingerprint, json_bytes, read_json, scope_id
 from .dataset import read_snapshot, subset, validate_snapshot
 from .manifest import validate_manifest
 
 
 def stored_json(value):
-    return json_bytes(value).decode("utf-8").strip()
+    return json.dumps(value, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":"))
 
 
 def pick(row, fields):
@@ -27,9 +29,15 @@ def insert(connection, table, rows):
         connection.execute(f"INSERT INTO {table} ({names}) VALUES ({markers})", tuple(row.values()))
 
 
-def activity_row(activity):
+def activity_row(activity, mobile=False):
     start, end = date_bounds(activity["when"])
     loc = activity["location"]
+    record = activity
+    if mobile:
+        record = {
+            **pick(activity, "when bear_count human_injury"),
+            "location": {"name_normalized": loc["name_normalized"] or activity["original"].get("municipality")},
+        }
     return {
         **pick(activity, "id layer source_id event_type species_code status duplicate_of"),
         **pick(loc, "prefecture_code municipality_code latitude longitude uncertainty_m"),
@@ -37,18 +45,22 @@ def activity_row(activity):
         "date_end": end,
         "date_precision": activity["when"]["precision"],
         "location_precision": loc["precision"],
-        "record_json": stored_json(activity),
+        "record_json": stored_json(record),
     }
 
 
-def habitat_row(cell):
+def habitat_row(cell, mobile=False):
     points = [point for ring in cell["geometry"]["coordinates"] for point in ring]
     longitude, latitude = zip(*points)
+    record = cell
+    if mobile:
+        record = pick(cell, "id source_id region_code survey_from_year survey_to_year species_code "
+                      "grid_id observation geometry resolution_m")
     return {
         **pick(cell, "id source_id region_code survey_from_year survey_to_year species_code grid_id observation"),
         "south": min(latitude), "north": max(latitude),
         "west": min(longitude), "east": max(longitude),
-        "record_json": stored_json(cell),
+        "record_json": stored_json(record),
     }
 
 
@@ -70,11 +82,11 @@ def layer_metadata(dataset):
     return info
 
 
-def write_sqlite(path, dataset, layers):
+def write_sqlite(path, dataset, layers, *, mobile=False):
     release = dataset["release"]
     schema = (ROOT / "schemas/sqlite-v2.sql").read_text(encoding="utf-8")
     with closing(sqlite3.connect(path)) as conn:
-        conn.execute("PRAGMA page_size = 4096")
+        conn.execute("PRAGMA page_size = 16384")
         conn.execute(f"PRAGMA application_id = {APPLICATION_ID}")
         conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
         conn.executescript(schema)
@@ -88,6 +100,8 @@ def write_sqlite(path, dataset, layers):
                 "scope_id": scope_id(dataset["scope"]),
                 "layers_json": stored_json(layers),
             }
+            if mobile:
+                metadata["distribution"] = "mobile_snapshot"
             conn.executemany("INSERT INTO metadata VALUES (?, ?)", metadata.items())
             index_order = sorted(dataset["regions"], key=lambda row: (row["code"] != "JP", len(row["code"]), row["code"]))
             insert(conn, "regions", index_order)
@@ -103,8 +117,8 @@ def write_sqlite(path, dataset, layers):
                     "event_types_json": stored_json(r["event_types"]),
                 } for r in dataset["coverage"]
             ))
-            insert(conn, "activities", (activity_row(r) for r in dataset["activities"]))
-            insert(conn, "habitat", (habitat_row(r) for r in dataset["habitat"]))
+            insert(conn, "activities", (activity_row(r, mobile) for r in dataset["activities"]))
+            insert(conn, "habitat", (habitat_row(r, mobile) for r in dataset["habitat"]))
             insert(conn, "alerts", (
                 {
                     **pick(r, "id source_id status effective_from expires_on revoked_on"),
@@ -116,6 +130,7 @@ def write_sqlite(path, dataset, layers):
                 for row in dataset["alerts"] for code in row["region_codes"]
             ))
             insert(conn, "translations", dataset["translations"])
+        conn.execute("VACUUM")
         if conn.execute("PRAGMA integrity_check").fetchone() != ("ok",):
             raise ValueError("SQLite integrity check failed")
         if conn.execute("PRAGMA foreign_key_check").fetchone() is not None:
@@ -123,8 +138,8 @@ def write_sqlite(path, dataset, layers):
 
 
 def describe_file(path):
-    payload = path.read_bytes()
-    return {"file": path.name, "bytes": len(payload), "sha256": digest(payload)}
+    with path.open("rb") as stream:
+        return {"file": path.name, "bytes": path.stat().st_size, "sha256": hashlib.file_digest(stream, "sha256").hexdigest()}
 
 
 def build_pack(dataset, directory):
@@ -172,6 +187,8 @@ def build_pack(dataset, directory):
 
 
 def build_release(directory, expected_tag=None):
+    from .mobile import build_mobile_pack
+
     dataset = read_snapshot()
     tag = f"v{dataset['release']['version']}"
     if expected_tag is not None and expected_tag != tag:
@@ -179,7 +196,8 @@ def build_release(directory, expected_tag=None):
     locations = {r["region_code"][:2] for r in dataset["coverage"] if r["region_code"] != "JP" and r["status"] != "gap"}
     layers = sorted({r["layer"] for r in dataset["coverage"]})
     scopes = [(None, "all"), *[(code, "all") for code in sorted(locations)], *[(None, layer) for layer in layers]]
-    return [build_pack(subset(dataset, prefecture, layer), directory) for prefecture, layer in scopes]
+    manifests = [build_pack(subset(dataset, prefecture, layer), directory) for prefecture, layer in scopes]
+    return [*manifests, build_mobile_pack(subset(dataset, None, "all"), directory)]
 
 
 def verify_pack(manifest_path):
@@ -187,6 +205,9 @@ def verify_pack(manifest_path):
 
     manifest_path = Path(manifest_path)
     manifest = read_json(manifest_path)
+    if isinstance(manifest, dict) and manifest.get("distribution") == "mobile_snapshot":
+        from .mobile import verify_mobile_pack
+        return verify_mobile_pack(manifest_path, manifest)
     validate_manifest(manifest)
     files = {kind: manifest_path.parent / data["file"] for kind, data in manifest["assets"].items()}
     for kind, path in files.items():
@@ -205,7 +226,7 @@ def verify_pack(manifest_path):
                 f"SELECT record_json FROM {table} ORDER BY id",
             )]
             expected = sorted(dataset[table], key=lambda row: row["id"])
-            if rows != [stored_json(row) for row in expected]:
+            if [json.loads(row) for row in rows] != expected:
                 raise ValueError(f"SQLite {table} content differs from exchange")
     return {"valid": True, "scope_id": manifest["scope_id"], "version": manifest["release"]["version"],
             "counts": manifest["counts"]}

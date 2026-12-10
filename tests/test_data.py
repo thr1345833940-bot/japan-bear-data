@@ -1,7 +1,9 @@
 """Repository and consumer contract regression tests, offline by default."""
 
 import csv
+import gzip
 import io
+import json
 import sqlite3
 import threading
 import unittest
@@ -19,6 +21,7 @@ from bear_data.adapters import parse_activities
 from bear_data.consumer import active_database, install, open_snapshot, rollback
 from bear_data.core import ROOT, date_bounds, json_bytes, read_json
 from bear_data.dataset import SCHEMA, read_snapshot, subset, validate_snapshot
+from bear_data.mobile import build_mobile_pack
 from bear_data.query import alert_status, coverage_state, localized, matching_distance, query_reports
 from bear_data.release import build_pack, describe_file, verify_pack
 from bear_data.sync import stage_updates
@@ -52,6 +55,38 @@ class DataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.dataset = read_snapshot()
+
+    def test_mobile_pack_keeps_report_statistics_and_grid_geometry(self):
+        with TemporaryDirectory() as temp:
+            directory = Path(temp)
+            manifest_path = build_mobile_pack(subset(self.dataset, None, "all"), directory)
+            manifest = read_json(manifest_path)
+            self.assertEqual({s["id"] for s in manifest["sources"]},
+                             {s["id"] for s in self.dataset["sources"] if s["reuse"] == "allowed"})
+            self.assertEqual(verify_pack(manifest_path)["counts"], {
+                "history": 9217, "recent": 17457, "habitat": 9355, "alerts": 0,
+            })
+            compressed = directory / manifest["assets"]["sqlite_gzip"]["file"]
+            database = directory / manifest["assets"]["sqlite"]["file"]
+            database.write_bytes(gzip.decompress(compressed.read_bytes()))
+            with closing(open_snapshot(database)) as db:
+                reports = {r["id"]: r for r in db.execute("SELECT * FROM activities")}
+                for original in self.dataset["activities"]:
+                    detail = reports[original["id"]]
+                    display = json.loads(detail["record_json"])
+                    self.assertEqual(set(display), {"when", "location", "bear_count", "human_injury"})
+                    self.assertEqual(display["when"], original["when"])
+                    self.assertEqual(display["bear_count"], original["bear_count"])
+                    self.assertEqual((detail["date_start"], detail["date_end"]), date_bounds(original["when"]))
+                    for field in ("latitude", "longitude", "uncertainty_m", "prefecture_code", "municipality_code"):
+                        self.assertEqual(detail[field], original["location"][field])
+                grids = {r["id"]: json.loads(r["record_json"]) for r in db.execute("SELECT id,record_json FROM habitat")}
+                for original in self.dataset["habitat"]:
+                    self.assertEqual(grids[original["id"]]["geometry"], original["geometry"])
+            with compressed.open("ab") as stream:
+                stream.write(b"corrupt")
+            with self.assertRaisesRegex(ValueError, "mobile gzip"):
+                verify_pack(manifest_path)
 
     def test_schema_and_reviewed_snapshot(self):
         Draft202012Validator.check_schema(read_json(SCHEMA))

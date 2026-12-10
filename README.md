@@ -17,11 +17,12 @@
 
 ## 获取数据
 
-发布到 GitHub 后，在 Releases 下载 `v0.3.0` 对应清单及其引用的 JSON、SQLite 文件。全量 `manifest.json` 同时包含报告和全国生息分布数据（当前 JSON 约 85 MiB、SQLite 约 168 MiB）。区域报告包不重复携带 9,355 个网格；`manifest-jp-habitat.json` 是独立全国分布包。若客户端尚不支持跨包合并，请使用全量包。
+全量 `manifest.json` 的 JSON 和 SQLite 保留完整报告原文与来源核验记录。`manifest-mobile.json` 对应 Android 的全国 gzip 数据包，保留各条报告的日期、行政区、事件类型、定位精度、出处及全国生息网格。区域报告包不重复携带全国网格。
 
 | 清单 | 内容 |
 | --- | --- |
 | `manifest.json` | 全部来源、地区报告、全国生息分布和覆盖 |
+| `manifest-mobile.json` | Android 压缩快照，保留逐条查询和完整网格 |
 | `manifest-jp05.json` | 秋田县报告 |
 | `manifest-jp11.json` | 埼玉县报告 |
 | `manifest-jp13.json` | 东京都报告 |
@@ -44,6 +45,8 @@ python -m pip install -r requirements.txt
 python -m bear_data validate
 python -m unittest discover -s tests -v
 python -m bear_data build-release --expected-tag v0.3.0
+# 单独构建 Android 数据包
+python -m bear_data build-mobile
 for f in dist/manifest*.json; do python -m bear_data verify-pack "$f" || exit 1; done
 ```
 
